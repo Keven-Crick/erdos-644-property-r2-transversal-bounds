@@ -1,5 +1,7 @@
 # Upper Bounds on Transversal Numbers of $k$-Uniform Hypergraphs with Property $(r, 2)$ for $r \in \{8, 9, 10\}$
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25379820.svg)](https://doi.org/10.5281/zenodo.25379820) · **Zenodo (PDF + archive):** [10.5281/zenodo.25379820](https://zenodo.org/records/25379820) (Concept DOI: [10.5281/zenodo.25379819](https://doi.org/10.5281/zenodo.25379819)) · **Writeup:** [kevencrick.com/p/erdos-644-property-r2-transversal-bounds/](https://kevencrick.com/p/erdos-644-property-r2-transversal-bounds/)
+
 - **Author:** Keven Crick (Independent Researcher, `kevencrick@icloud.com`, ORCID: [0009-0005-1705-5205](https://orcid.org/0009-0005-1705-5205))
 - **Version:** `v1.0.0` (December 18, 2026)
 - **License:** Creative Commons Attribution 4.0 International (`CC-BY-4.0`, see `LICENSE`)
