@@ -1,0 +1,84 @@
+{
+  "schema": "erdos644.lean_verification_receipt.v1",
+  "verdict": "PASS",
+  "exit_code": 0,
+  "lean_version": "4.37.0",
+  "lean_commit": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+  "lean_flags": [
+    "-j",
+    "1",
+    "-M",
+    "2048",
+    "-D",
+    "maxHeartbeats=400000"
+  ],
+  "module": "repro/lean/Erdos644Restart.lean",
+  "module_sha256": "b4533116f225cf0c0c03edd62d59cab64d2262a2166516aa429b42dfe2a847ce",
+  "lines": 4797,
+  "theorem_count": 179,
+  "tetrahedra_counts": {
+    "r8": 6,
+    "r9": 7,
+    "r10": 6,
+    "total": 19
+  },
+  "forbidden_tokens_in_code": [],
+  "nonstandard_axioms": [],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "audited_theorems": [
+    "Erdos644Restart.exists_restart_good_triple",
+    "Erdos644Restart.exists_int_rounding",
+    "Erdos644Restart.tetra_contradiction",
+    "Erdos644Restart.erdos644_r8_4_5",
+    "Erdos644Restart.erdos644_r8_4_5_distinct",
+    "Erdos644Restart.erdos644_r8_4_5_distinct_ge7",
+    "Erdos644Restart.erdos644_r9_11_15",
+    "Erdos644Restart.erdos644_r9_11_15_distinct",
+    "Erdos644Restart.erdos644_r9_11_15_distinct_ge9",
+    "Erdos644Restart.erdos644_r10_17_25",
+    "Erdos644Restart.erdos644_r10_17_25_distinct",
+    "Erdos644Restart.erdos644_r10_17_25_distinct_ge11",
+    "Erdos644Restart.r8_4_5_strictFrom43_vs_14_17",
+    "Erdos644Restart.r8_4_5_strictFrom25_vs_xiang",
+    "Erdos644Restart.r9_11_15_strictFrom60_vs_3_4",
+    "Erdos644Restart.r10_17_25_strictFrom22_vs_8_11"
+  ],
+  "architecture_confirmations": [
+    {
+      "arch": "x86_64-unknown-linux-gnu",
+      "exit_code": 0,
+      "elapsed_s": 49.975,
+      "errors": 0,
+      "warnings": 0,
+      "audited_theorem_count": 16,
+      "nonstandard_axiom_count": 0,
+      "verdict": "PASS"
+    },
+    {
+      "arch": "aarch64-unknown-linux-gnu",
+      "exit_code": 0,
+      "elapsed_s": 24.98,
+      "errors": 0,
+      "warnings": 0,
+      "audited_theorem_count": 16,
+      "nonstandard_axiom_count": 0,
+      "verdict": "PASS"
+    }
+  ],
+  "anti_vacuity_audit": {
+    "slices_completed": 22,
+    "declarations_audited": 26,
+    "total_mutants": 267,
+    "direct_vacuity_probes": 60,
+    "direct_vacuity_triggered": 0,
+    "timeouts": 0,
+    "resource_hits": 0,
+    "specification_gaps": 0,
+    "untriaged_survivors": 0,
+    "benign_api_binder_survivors_note": "Sole 3 falsifying-alarm and 9 hypothesis-weakening survivors mutate exclusively the unused underscored (_hk : 0 < k) API-parity binder on erdos644_r8_4_5, erdos644_r9_11_15, and erdos644_r10_17_25 (all three theorems hold for k >= 0; 100% of PropR, Uniform, and bound mutants are killed)."
+  }
+}

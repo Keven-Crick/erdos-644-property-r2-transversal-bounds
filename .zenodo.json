@@ -1,0 +1,24 @@
+{
+  "title": "Upper Bounds on Transversal Numbers of k-Uniform Hypergraphs with Property (r, 2) for r in {8, 9, 10}",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Explicit upper bounds on transversal numbers of arbitrary (finite or infinite) k-uniform hypergraphs with property (r, 2) for r in {8, 9, 10} (Erdős Problem #644): f(k, 8) <= floor(4k/5) + 2, f(k, 9) <= floor(11k/15) + 2, and f(k, 10) <= floor(17k/25) + 2 for all k >= 1 under the at-most-r convention (and max(r - 1, floor(a_r k) + 2) under the r-distinct-edges convention, coinciding for k >= 7, 9, 11 respectively). All proofs are formalized end-to-end in a single self-contained 4,797-line pure-core Lean 4.37.0 module (Init only, zero Mathlib, zero sorry, zero native_decide, standard axioms only), combining a two-attempt restart anchor, 19 kernel-verified polyhedral certificates, and pure-Init finite-grid Hoeffding integer rounding. Independently verified on both x86_64 and aarch64 with 267-mutant anti-vacuity coverage (zero specification gaps). The r = 7 conjecture remains outside scope and open.",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "keywords": [
+    "Erdos Problem 644",
+    "hypergraph transversals",
+    "property (r, 2)",
+    "uniform hypergraphs",
+    "Lean 4",
+    "formal verification",
+    "polyhedral certificates"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open"
+}

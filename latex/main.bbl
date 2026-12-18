@@ -1,0 +1,71 @@
+\begin{thebibliography}{10}
+
+\bibitem{bloom2026erdos644}
+Thomas~F. Bloom.
+\newblock {Erd\H{o}s} problems --- problem \#644.
+\newblock \url{https://www.erdosproblems.com/644} (accessed December 18, 2026),
+  2026.
+
+\bibitem{bucic2019}
+Matija Buci{\'c}, D{\'a}niel Kor{\'a}ndi, and Benny Sudakov.
+\newblock Covering graphs by monochromatic trees and {Helly}-type results for
+  hypergraphs.
+\newblock arXiv:1902.05055, \url{https://arxiv.org/abs/1902.05055}, 2019.
+
+\bibitem{moura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean~4} theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, Lecture Notes in Computer
+  Science, pages 625--635. Springer, 2021.
+
+\bibitem{efkt1992}
+Paul Erd\H{o}s, Dmitry~G. Fon-Der-Flaass, Alexandr~V. Kostochka, and Zsolt
+  Tuza.
+\newblock Small transversals in uniform hypergraphs.
+\newblock {\em Siberian Advances in Mathematics}, 2(1):82--88, 1992.
+
+\bibitem{ffkw1999}
+Dmitry~G. Fon-Der-Flaass, Alexandr~V. Kostochka, and Douglas~R. Woodall.
+\newblock Transversals in uniform hypergraphs with property $(7, 2)$.
+\newblock {\em Discrete Mathematics}, 207(1--3):277--284, 1999.
+
+\bibitem{furedi1981}
+Zolt{\'a}n F{\"u}redi.
+\newblock Maximum degree and fractional matchings in uniform hypergraphs.
+\newblock {\em Combinatorica}, 1(2):155--162, 1981.
+
+\bibitem{hall2024}
+Joanne Hall, Daniel Horsley, and Douglas~R. Stinson.
+\newblock Bounds on data limits for all-to-all comparison from combinatorial
+  designs.
+\newblock {\em Designs, Codes and Cryptography}, 92(10):2863--2879, 2024.
+
+\bibitem{hashimoto2026}
+Katsutoshi Hashimoto.
+\newblock Bounds and exact values for $2$-transversals in uniform hypergraphs
+  with property $(7,2)$.
+\newblock Zenodo, \url{https://doi.org/10.5281/zenodo.25224235}, December 2026.
+
+\bibitem{ibanez2026}
+Carlos Ib{\'a}{\~n}ez~S{\'a}nchez.
+\newblock Casibus perplexis --- reproducibility audit for three partial results
+  on {Erd\H{o}s} problems 167 and 644.
+\newblock Zenodo, \url{https://doi.org/10.5281/zenodo.25323031}, December 2026.
+
+\bibitem{kostochka2002}
+Alexandr~V. Kostochka.
+\newblock Transversals in uniform hypergraphs with property $(p, 2)$.
+\newblock {\em Combinatorica}, 22(2):275--285, 2002.
+
+\bibitem{mills1979}
+William~H. Mills.
+\newblock Covering designs {I}: Coverings by a small number of subsets.
+\newblock {\em Ars Combinatoria}, 8:199--315, 1979.
+
+\bibitem{xiang2026}
+Chucheng Xiang.
+\newblock Kernel-verified transversal upper bounds for uniform hypergraphs with
+  properties $(7,2)$ and $(8,2)$.
+\newblock Zenodo, \url{https://doi.org/10.5281/zenodo.25101124}, December 2026.
+
+\end{thebibliography}

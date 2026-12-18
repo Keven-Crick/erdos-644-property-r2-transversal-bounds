@@ -1,0 +1,312 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.85in,top=0.85in,bottom=0.88in,headheight=19pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{xurl}
+\usepackage[
+  colorlinks=true,
+  linkcolor=NavyAccent,
+  citecolor=TealAccent,
+  urlcolor=NavyAccent,
+  pdftitle={Upper Bounds on Transversal Numbers of k-Uniform Hypergraphs with Property (r, 2) for r in {8, 9, 10}},
+  pdfauthor={Keven Crick},
+  pdfsubject={Erdos Problem 644, Hypergraph Transversals, Property (r, 2), Lean 4, Polyhedral Certificates}
+]{hyperref}
+\emergencystretch=2.4em
+
+% Cohesive colorblind-safe Okabe-Ito-derived palette
+\definecolor{NavyAccent}{HTML}{1B3B6F}
+\definecolor{TealAccent}{HTML}{0F766E}
+\definecolor{AmberAccent}{HTML}{B45309}
+\definecolor{CrimsonAccent}{HTML}{B91C1C}
+\definecolor{SlateText}{HTML}{334155}
+\definecolor{TintBlue}{HTML}{F0F5FA}
+\definecolor{RowShade}{HTML}{F8FAFC}
+
+% Section formatting
+\titleformat{\section}{\large\bfseries\color{NavyAccent}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{SlateText}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{11pt plus 3pt minus 2pt}{4.5pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{3pt plus 1pt}
+
+% Captions
+\captionsetup{font=small,labelfont={bf,color=NavyAccent},skip=5pt}
+
+% Header & footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{SlateText}\textit{Upper Bounds on Transversal Numbers of $k$-Uniform Hypergraphs with Property $(r, 2)$ for $r \in \{8, 9, 10\}$}}
+\fancyhead[R]{\footnotesize\color{SlateText}v1.0.0 --- December 2026}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyAccent!35}\leaders\hrule height \headrulewidth\hfill}}
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Callout box
+\newtcolorbox{scopebox}[1]{
+  colback=TintBlue,
+  colframe=NavyAccent!70,
+  fonttitle=\bfseries\small,
+  title={#1},
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  boxrule=0.6pt,arc=2pt
+}
+
+\begin{document}
+
+% Title block
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries\color{NavyAccent} Upper Bounds on Transversal Numbers of $k$-Uniform\\[3pt]
+  Hypergraphs with Property $(r, 2)$ for $r \in \{8, 9, 10\}$}\\[10pt]
+  {\large\bfseries Keven Crick}\\[3pt]
+  {\small Independent Researcher \quad $\cdot$ \quad \texttt{kevencrick@icloud.com} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0005-1705-5205}{\texttt{0009-0005-1705-5205}}}\\[4pt]
+  {\footnotesize Version \texttt{1.0.0} \quad $\cdot$ \quad December 18, 2026 \quad $\cdot$ \quad License: CC-BY-4.0 \quad $\cdot$ \quad Pure \texttt{Lean~4.37.0} (\texttt{Init} only)}
+\end{center}
+\vspace{4pt}
+
+\begin{abstract}
+\noindent
+Let $f(k, r)$ denote the smallest integer $t$ such that every $k$-uniform hypergraph $\mathcal{H}$ in which every subfamily of at most $r$ edges admits a $2$-element transversal (property $(r, 2)$, Erd\H{o}s Problem~\#644) has transversal number $\tau(\mathcal{H}) \le t$. Extending the $5$-bin covering method of Erd\H{o}s, Fon-Der-Flaass, Kostochka, and Tuza (1992) with a two-attempt restart anchor, $19$ integer-cleared tetrahedral primal certificates, and a pure-core finite-grid Hoeffding integer rounding theorem, this paper establishes for every integer $k \ge 1$ under the at-most-$r$ edge convention (\texttt{PropR}):
+\begin{equation*}
+f(k, 8) \;\le\; \left\lfloor \frac{4k}{5} \right\rfloor + 2, \qquad
+f(k, 9) \;\le\; \left\lfloor \frac{11k}{15} \right\rfloor + 2, \qquad
+f(k, 10) \;\le\; \left\lfloor \frac{17k}{25} \right\rfloor + 2.
+\end{equation*}
+Under the $r$-distinct-edges convention (\texttt{PropRDist}), the exact corresponding upper bound is $\max(r - 1, \lfloor a_r k \rfloor + 2)$ for all $k \ge 1$, coinciding with $\lfloor a_r k \rfloor + 2$ for all $k \ge 7$ ($r = 8$), $k \ge 9$ ($r = 9$), and $k \ge 11$ ($r = 10$). All three theorems are formalized end-to-end in a single self-contained $4{,}797$-line pure-core \texttt{Lean~4.37.0} module (\nolinkurl{repro/lean/Erdos644Restart.lean}, importing only \texttt{Init}, zero \texttt{Mathlib}, zero \texttt{sorry}, zero \texttt{native\_decide}) over arbitrary finite or infinite hypergraphs $\mathcal{H} : \mathrm{List}\,V \to \mathrm{Prop}$ on any vertex type $V$ with decidable equality. The module elaborates cleanly on both \texttt{x86\_64} and \texttt{aarch64} using only the standard axioms $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$ across all $16$ audited theorems and passes a $22$-slice, $267$-mutant anti-vacuity audit with zero specification gaps. We also summarize the matching complete-hypergraph lower bounds $\lceil 5k/7 \rceil$, $\lceil 2k/3 \rceil$, and $\lceil 3k/5 \rceil$ derived from pair-covering duality. The case $r = 7$ is outside the scope of this paper and remains open.
+\end{abstract}
+
+\section{Introduction and Summary of Bounds}
+\label{sec:intro}
+
+A $k$-uniform hypergraph $\mathcal{H}$ has \emph{property $(r, 2)$} if every subfamily of at most $r$ edges has a transversal of size at most $2$, i.e., two vertices meeting every edge in the subfamily. Erd\H{o}s, Fon-Der-Flaass, Kostochka, and Tuza~\cite{efkt1992} introduced the extremal function $f(k, r) = \max \tau(\mathcal{H})$ over $k$-uniform hypergraphs with property $(r, 2)$ (Erd\H{o}s Problem~\#644~\cite{bloom2026erdos644}), determined $f(k, r)$ exactly for $r \in \{3, 4, 5, 6\}$, and established the general upper bound $f(k, r) \le \lceil 7k/8 \rceil$ for all $r \ge 7$ (see also~\cite{ffkw1999,kostochka2002,hashimoto2026,ibanez2026}). For $r = 8$, Xiang~\cite{xiang2026} recently established the kernel-verified bound $f(k, 8) \le \lfloor 21k/25 \rfloor + 2 = 0.8400k + 2$.
+
+This paper establishes explicit, machine-checked upper bounds for $r \in \{8, 9, 10\}$ valid for every integer $k \ge 1$ and arbitrary (finite or infinite) hypergraphs, summarized in Table~\ref{tab:summary} and plotted alongside reconciled complete-hypergraph lower bounds in Figure~\ref{fig:slopes}.
+
+\begin{scopebox}{Scope Boundary and Convention Discipline}
+\small
+The classical Erd\H{o}s Problem~\#644 conjecture $f(k, 7) \le \frac{3}{4}k + O(1)$ for $r = 7$ is \textbf{explicitly outside the scope} of this release and remains open. Every theorem in \nolinkurl{Erdos644Restart.lean} is stated for both the at-most-$r$ convention (\texttt{PropR}) and the $r$-distinct-edges convention (\texttt{PropRDist}), with exact small-$k$ cutoffs certified inside \texttt{Lean~4.37.0}.
+\end{scopebox}
+
+\begin{table}[htbp]
+\centering
+\caption{Certified upper bounds (\texttt{Erdos644Restart.lean}, pure \texttt{Lean~4.37.0} \texttt{Init}) and reconciled complete-hypergraph lower bounds for $r \in \{8, 9, 10\}$.}
+\label{tab:summary}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}rrllllX@{}}
+\toprule
+$r$ & $B$ & \textbf{Complete-HG LB} ($\forall k\ge 1$) & \textbf{Prior Upper Bound} & \textbf{Certified UB} (\texttt{PropR}, $\forall k\ge 1$) & \textbf{\texttt{PropRDist} Cutoff} & \textbf{Lean Theorem} \\
+\midrule
+\textbf{8} & 5 & $\lceil 5k/7 \rceil \approx 0.7143k$ & $\lfloor 21k/25 \rfloor + 2$~\cite{xiang2026} & $\mathbf{\lfloor 4k/5 \rfloor + 2} = 0.8000k + 2$ & $k \ge 7$ ($\max(7,\cdot)$) & \nolinkurl{erdos644_r8_4_5} \\
+\rowcolor{RowShade}
+\textbf{9} & 6 & $\lceil 2k/3 \rceil \approx 0.6667k$ & $\lceil 7k/8 \rceil = 0.8750k$~\cite{efkt1992} & $\mathbf{\lfloor 11k/15 \rfloor + 2} \approx 0.7333k + 2$ & $k \ge 9$ ($\max(8,\cdot)$) & \nolinkurl{erdos644_r9_11_15} \\
+\textbf{10} & 7 & $\lceil 3k/5 \rceil = 0.6000k$ & $\lceil 7k/8 \rceil = 0.8750k$~\cite{efkt1992} & $\mathbf{\lfloor 17k/25 \rfloor + 2} = 0.6800k + 2$ & $k \ge 11$ ($\max(9,\cdot)$) & \nolinkurl{erdos644_r10_17_25} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{remark}[Exact Small-$k$ Dominance Over Prior Bounds]
+For $r = 8$, $\lfloor 4k/5 \rfloor + 2 \le \lfloor 21k/25 \rfloor + 2$ for every $k \ge 0$ (\nolinkurl{r8_4_5_neverWorse_vs_xiang}), with last tie at $k = 20$ and strict inequality for every $k \ge 21$ (formalized for all $k \ge 25$ in \nolinkurl{r8_4_5_strictFrom25_vs_xiang}). Against EFKT's $\lceil 7k/8 \rceil$~\cite{efkt1992}, the bounds are strictly tighter for every $k \ge 26$ ($r = 8$), $k \ge 12$ ($r = 9$), and $k \ge 10$ ($r = 10$).
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.90\textwidth,
+  height=5.0cm,
+  xmin=7.5, xmax=10.5,
+  ymin=0.55, ymax=0.94,
+  xtick={8,9,10},
+  xticklabels={$r=8$ ($B=5$), $r=9$ ($B=6$), $r=10$ ($B=7$)},
+  ytick={0.60,0.65,0.70,0.75,0.80,0.85,0.90},
+  xlabel={\footnotesize Local parameter $r$ (with $B = r - 3$ avoiding bins)},
+  ylabel={\footnotesize Leading asymptotic slope $\tau(\mathcal{H}) / k$},
+  tick label style={font=\scriptsize},
+  grid=both,
+  grid style={dashed,gray!25},
+  legend style={at={(0.5,1.03)},anchor=south,legend columns=3,font=\scriptsize,draw=none,fill=none},
+]
+% EFKT 7/8
+\addplot[dashed,line width=1.0pt,color=SlateText,mark=o,mark size=2.6pt] coordinates {
+  (8,0.875) (9,0.875) (10,0.875)
+};
+% Xiang 21/25 at r=8
+\addplot[only marks,mark=diamond*,mark size=3.4pt,color=AmberAccent] coordinates {
+  (8,0.84)
+};
+% Certified upper bounds
+\addplot[solid,line width=1.4pt,color=NavyAccent,mark=square*,mark size=3.0pt] coordinates {
+  (8,0.8000) (9,0.7333) (10,0.6800)
+};
+% Complete-HG lower bounds
+\addplot[solid,line width=1.2pt,color=TealAccent,mark=triangle*,mark size=3.4pt] coordinates {
+  (8,0.7143) (9,0.6667) (10,0.6000)
+};
+
+\node[font=\scriptsize,AmberAccent,anchor=west] at (axis cs:8.08,0.842) {$21/25 = 0.8400$~\cite{xiang2026}};
+\node[font=\scriptsize,SlateText,anchor=south] at (axis cs:9.5,0.882) {$7/8 = 0.8750$~\cite{efkt1992}};
+\node[font=\scriptsize,NavyAccent,anchor=north west] at (axis cs:8.04,0.786) {$4/5 = 0.8000$};
+\node[font=\scriptsize,NavyAccent,anchor=south west] at (axis cs:9.06,0.738) {$11/15 \approx 0.7333$};
+\node[font=\scriptsize,NavyAccent,anchor=south east] at (axis cs:9.95,0.688) {$17/25 = 0.6800$};
+\node[font=\scriptsize,TealAccent,anchor=north west] at (axis cs:8.06,0.706) {$5/7 \approx 0.7143$};
+\node[font=\scriptsize,TealAccent,anchor=north east] at (axis cs:8.96,0.660) {$2/3 \approx 0.6667$};
+\node[font=\scriptsize,TealAccent,anchor=north east] at (axis cs:9.95,0.596) {$3/5 = 0.6000$};
+
+\legend{
+  {Prior EFKT ($7/8$)},
+  {Prior Xiang ($21/25$)},
+  {Certified UB (this work)},
+  {Complete-HG LB}
+}
+\end{axis}
+\end{tikzpicture}
+\caption{Leading asymptotic slopes for $r \in \{8, 9, 10\}$: prior upper bounds~\cite{efkt1992,xiang2026}, the Lean-certified upper bounds of Theorem~\ref{thm:main}, and the reconciled complete-hypergraph lower bounds of Proposition~\ref{prop:lb}.}
+\label{fig:slopes}
+\end{figure}
+
+\section{Formal Definitions and Convention Equivalence}
+\label{sec:defs}
+
+Let $V$ be an arbitrary type equipped with decidable equality (\texttt{[DecidableEq V]}), and let $\mathcal{H} : \mathrm{List}\,V \to \mathrm{Prop}$ be any (finite or infinite) family of finite vertex lists.
+
+\begin{definition}[Formal Hypergraph Predicates in \texttt{Erdos644Restart.lean}]
+\mbox{}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Uniformity (\texttt{Uniform H k}):} Every edge $A$ satisfying $\mathcal{H}(A)$ is duplicate-free (\texttt{NoDup A}) and has length $|A| = k$.
+  \item \textbf{Transversal (\texttt{HasTransversal H t}):} There exists a duplicate-free list $T : \mathrm{List}\,V$ with $|T| \le t$ such that every edge $A$ with $\mathcal{H}(A)$ contains at least one vertex of $T$.
+  \item \textbf{At-Most-$r$ Property $(r, 2)$ (\texttt{PropR H r}):} Every list $F$ of at most $r$ edges from $\mathcal{H}$ has a $2$-element transversal (\texttt{Has2Transversal F}).
+  \item \textbf{Distinct-$r$ Property $(r, 2)$ (\texttt{PropRDist H r}):} Every list $F$ of $r$ pairwise set-distinct edges from $\mathcal{H}$ (\texttt{PairwiseDistinctSets F}) has a $2$-element transversal.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Exact Convention Bridge, \textup{\nolinkurl{propR_of_propRDist}}]
+\label{lem:bridge}
+If $\mathcal{H}$ is $k$-uniform ($k \ge 1$), admits no transversal of size $\le b$ with $b \ge r - 1$, and satisfies \textup{\texttt{PropRDist H r}}, then $\mathcal{H}$ contains at least $r$ pairwise set-distinct edges (\textup{\texttt{exists\_distinct\_edges}}). Consequently any list of at most $r$ edges from $\mathcal{H}$ pads to $r$ pairwise set-distinct edges (\textup{\texttt{pad\_distinct\_sets}}), so \textup{\texttt{PropR H r}} holds.
+\end{lemma}
+
+\begin{theorem}[Main Certified Upper Bounds]
+\label{thm:main}
+For every type $V$ with decidable equality, every integer $k \ge 1$, and every $k$-uniform hypergraph $\mathcal{H} : \mathrm{List}\,V \to \mathrm{Prop}$:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item Under \texttt{PropR H r}, $\tau(\mathcal{H}) \le \lfloor a_r k \rfloor + 2$ for $(r, a_r) \in \{(8, 4/5),\, (9, 11/15),\, (10, 17/25)\}$.
+  \item Under \texttt{PropRDist H r}, $\tau(\mathcal{H}) \le \max(r - 1, \lfloor a_r k \rfloor + 2)$ for all $k \ge 1$, and hence $\tau(\mathcal{H}) \le \lfloor a_r k \rfloor + 2$ for all $k \ge 7$ ($r = 8$), $k \ge 9$ ($r = 9$), and $k \ge 11$ ($r = 10$).
+\end{enumerate}
+\end{theorem}
+
+\section{Proof Architecture (Formalized End-to-End in Pure \texorpdfstring{\texttt{Init}}{Init})}
+\label{sec:proof}
+
+Fix $r = B + 3 \in \{8, 9, 10\}$ with rational slope $a = a_n / a_d \in \{4/5, 11/15, 17/25\}$ and restart threshold $h = h_n / h_d \in \{9/20, 7/15, 11/25\}$ satisfying $2 a_d \le 3 a_n$ and $3 h \ge 2 - a$. Assuming for contradiction that $\mathcal{H}$ is $k$-uniform, satisfies \texttt{PropR H (B + 3)}, and has no transversal of size $\le \lfloor a k \rfloor + 2$ (\texttt{Avoidable H (an * k / ad + 2)}), the Lean proof proceeds in four completely self-contained stages.
+
+\subsection{Stage 1: Two-Attempt Restart Anchor (\texorpdfstring{\nolinkurl{exists_restart_good_triple}}{exists\_restart\_good\_triple})}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item Avoiding the first $\min(k, \lfloor a k \rfloor + 2)$ vertices of an arbitrary edge $A_0 \in \mathcal{H}$ yields an edge $B_0$ with $|A_0 \cap B_0| \le (1 - a) k$ (\nolinkurl{exists_small_inter_gen}). By well-ordering on $\mathbb{N}$ (\nolinkurl{nat_exists_min}, requiring no finiteness of $\mathcal{H}$), select a pair $(A, B)$ minimizing $s = |A \cap B| \le (1 - a) k$.
+  \item For any pair $(X, Y)$ with $|X \cap Y| = s \le (1 - a/2) k$, let $w = \lceil (a k - s) / 2 \rceil$ (\nolinkurl{seed_step_arith}), so $s + w \le k$ and $s + 2 w \le \lfloor a k \rfloor + 2$. Avoiding $X \cap Y$ together with $w$ private vertices from $X \setminus Y$ and $w$ from $Y \setminus X$ yields an edge $C$ with $X \cap Y \cap C = \emptyset$ (\texttt{GoodTriple X Y C}) and $2 |X \cap C| + s \le (2 - a) k$, $2 |Y \cap C| + s \le (2 - a) k$ (\nolinkurl{third_anchor_of_pair}).
+  \item Apply this step to the minimum pair $(A, B)$ and sort the pairwise intersections $x \le y \le z$ (so $x = s$ and $2 z \le (2 - a) k$):
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+    \item \textbf{Low Branch (\texttt{LowPoly}):} If $z \le h k$, retain $(A, B, C)$: $0 \le x \le y \le z \le h k$, $x \le (1 - a) k$, $y + z \le k$.
+    \item \textbf{High Branch (\texttt{HighPoly}):} If $z > h k$, drop the opposite edge and reapply \texttt{third\_anchor\_of\_pair} to the size-$z$ pair. Since $3 h \ge 2 - a$, both new pairwise intersections $x' \le y'$ satisfy $y' \le z$ and $2 y' + z \le (2 - a) k$, landing inside \texttt{HighPoly}: $0 \le x' \le y' \le z$, $h k \le z \le (1 - a/2) k$, $2 y' + z \le (2 - a) k$, $y' + z \le k$.
+  \end{itemize}
+\end{enumerate}
+
+\subsection{Stage 2: Six-Atom Decomposition and Polyhedral Covering}
+For any good triple $(A_1, A_2, A_3)$, the union $A_1 \cup A_2 \cup A_3$ partitions into six pairwise disjoint atoms (\texttt{atomP0..atomQ2}) of exact cardinalities $(x, y, z, k - y - z, k - x - z, k - x - y)$ (\nolinkurl{atom_sum_A1..A3}), and every $2$-transversal of $\{A_1, A_2, A_3\}$ places its two vertices into one of six required cross-atom pairs (\nolinkurl{goodTriple_two_transversal}).
+
+Each union $\mathrm{LowPoly} \cup \mathrm{HighPoly}$ is covered by closed tetrahedra (Table~\ref{tab:certs}, verified in \nolinkurl{partition_r8}, \nolinkurl{partition_r9}, \nolinkurl{partition_r10}): $19$ tetrahedra and $76$ rational vertices in total. Each tetrahedron is encoded as a \texttt{TetraCert} record holding integer-cleared vertex coordinates, exact integer barycentric inverse matrix (\texttt{checkBaryInv}), typed $B$-bit bin-mask lists covering all six required atom pairs (\texttt{allPairsCoverB}), and integer-cleared non-negative vertex piece weights (\texttt{checkVertex}), all checked inside Lean's kernel via \texttt{decide} (\texttt{cert\_r*\_t*\_ok}). Non-negative barycentric interpolation (\nolinkurl{bary_lin_comb}) yields an exact integer-scaled fractional allocation $(D, W)$ matching every atom cardinality $D \cdot d_c$ with every bin load strictly below $D \cdot (\lfloor a k \rfloor + 1)$.
+
+\begin{table}[htbp]
+\centering
+\caption{Kernel-verified polyhedral certificate parameters in \nolinkurl{repro/lean/Erdos644Restart.lean} (all $19$ \texttt{TetraCert} records checked by pure kernel \texttt{decide}).}
+\label{tab:certs}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$r$ & Bins $B$ & Slope $a = a_n / a_d$ & Threshold $h = h_n / h_d$ & Tetrahedra & Vertices & Lean Partition Theorem \\
+\midrule
+8 & 5 & $4 / 5$ ($0.8000$) & $9 / 20$ ($0.4500$) & 6 (\texttt{t0..t5}) & 24 & \nolinkurl{partition_r8} \\
+\rowcolor{RowShade}
+9 & 6 & $11 / 15$ ($0.7333$) & $7 / 15$ ($0.4667$) & 7 (\texttt{t0..t6}) & 28 & \nolinkurl{partition_r9} \\
+10 & 7 & $17 / 25$ ($0.6800$) & $11 / 25$ ($0.4400$) & 6 (\texttt{t0..t5}) & 24 & \nolinkurl{partition_r10} \\
+\midrule
+\textbf{Total} & --- & --- & --- & \textbf{19} & \textbf{76} & \nolinkurl{tetra_contradiction} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Stage 3: Pure-\texorpdfstring{\texttt{Init}}{Init} Exact Integer Rounding (\texorpdfstring{\nolinkurl{exists_int_rounding}}{exists\_int\_rounding})}
+To convert the fractional allocation $(D, W)$ into exact integer piece sizes with bin loads $\le \lfloor a k \rfloor + 2$ for \emph{every} $k \ge 1$ without real analysis, Mathlib, or divisibility hypotheses:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Support Reduction (\nolinkurl{exists_nonzero_int_kernel}, \nolinkurl{support_reduce}):} Whenever the count of positive pieces exceeds $g + B - 1$ ($g \le 6$ active atoms), exact integer Gaussian elimination produces a nonzero kernel vector preserving all $g$ atom sums and all $B - 1$ bin-load differences. Moving along the sign that weakly decreases all $B$ bin loads eliminates at least one positive piece, terminating with total fractional residual $\sum_{c < 6} q_c \le B - 1 \le 6$.
+  \item \textbf{Finite-Grid Well-Founded Hoeffding Tail Bound (\nolinkurl{bernTailNum_lt_seventh}):} Rounding each Bernoulli residual probability $p_i = \mathrm{num}_i / \mathrm{den}_i \in [0, 1]$ up onto the $M = 1000$ integer grid only increases the tail probability (\nolinkurl{bernTailNum_le_gridTail}) while increasing the sum by at most $6/1000$. By well-founded induction on the lexicographic measure $10^7 \cdot \mathrm{numInterior} + \sum a_i^2$ (\nolinkurl{gridTail_optimize}), pairwise convexity pushes coordinates to $\{0, 1000\}$ or equalizes interior coordinates to spread $\le 1$. Stripping deterministic endpoints (\nolinkurl{gridTail_strip_endpoints}) leaves at most $6$ near-uniform interior draws; all $10$ concrete cases $3 \le t \le n \le 6$ satisfy $7 \cdot \Pr[X \ge t] < 1$ (maximum grid tail $0.1113 < 1/7$, verified by \texttt{decide} in \nolinkurl{gridTail_ten_cases}).
+  \item \textbf{Finite Weighted-Space Pigeonhole (\texttt{allChoices}, \nolinkurl{exists_good_of_sumPairWts_lt}):} Summing exact integer weights over the finite space of residual rounding choices and applying the union bound across all $B \le 7$ bins shows the bad weight is strictly less than the total weight, yielding exact integer piece sizes $S$ matching every atom cardinality with every bin load $\le \lfloor a k \rfloor + 2$.
+\end{enumerate}
+
+\subsection{Stage 4: \texorpdfstring{$B$}{B}-Bin Contradiction (\texorpdfstring{\nolinkurl{bins_contradiction}, \nolinkurl{tetra_contradiction}}{bins\_contradiction, tetra\_contradiction})}
+Slicing the six atoms into pieces of sizes $S$ (\texttt{splitPieces}) and assembling $B$ vertex bins from the typed masks (\texttt{buildBin}), \texttt{length\_buildBin} certifies $|B_j| \le \lfloor a k \rfloor + 2$ for $0 \le j < B$. Selecting $B$ avoiding edges $E_0, \dots, E_{B-1}$ via \texttt{exists\_avoiding\_edges\_bins} and applying \texttt{PropR H (B + 3)} to $[A_1, A_2, A_3, E_0, \dots, E_{B-1}]$ yields a $2$-transversal hitting $A_1, A_2, A_3$, whose two distinct vertices lie together in some bin $B_j$ by \texttt{allPairsCoverB}, contradicting that $E_j$ misses $B_j$.
+
+\section{Reconciled Complete-Hypergraph Lower Bounds}
+\label{sec:lower}
+
+\begin{proposition}[Complete-Hypergraph Lower Bounds via Pair-Covering Duality]
+\label{prop:lb}
+For every integer $k \ge 1$,
+\begin{equation*}
+f(k, 8) \;\ge\; \left\lceil \frac{5k}{7} \right\rceil, \qquad
+f(k, 9) \;\ge\; \left\lceil \frac{2k}{3} \right\rceil, \qquad
+f(k, 10) \;\ge\; \left\lceil \frac{3k}{5} \right\rceil.
+\end{equation*}
+\end{proposition}
+\begin{proof}
+By taking complements, the complete $k$-uniform hypergraph $K_v^{(k)}$ satisfies property $(r, 2)$ if and only if the pair-covering number satisfies $C(v, v - k, 2) > r$, in which case $\tau(K_v^{(k)}) = v - k + 1$. By Mills~\cite{mills1979}, F{\"u}redi~\cite{furedi1981}, Buci{\'c}--Kor{\'a}ndi--Sudakov~\cite{bucic2019}, and Hall--Horsley--Stinson~\cite[Lemma~3.4]{hall2024}, the minimum block fraction $L(r) = \min\{s/v : C(v, s, 2) \le r\}$ satisfies $L(8) = 5/12$, $L(9) = 2/5$, and $L(10) = 3/8$. Setting $s = \lceil \frac{L(r)}{1 - L(r)} k \rceil - 1$ and $v = k + s$ gives $s / v < L(r)$, hence $C(v, s, 2) > r$ and $\tau(K_v^{(k)}) = s + 1 = \lceil \frac{L(r)}{1 - L(r)} k \rceil$.
+\end{proof}
+
+\section{Machine Verification, Anti-Vacuity Audit, and Reproducibility}
+\label{sec:verify}
+
+The complete formalization \nolinkurl{repro/lean/Erdos644Restart.lean} (SHA-256 \texttt{b4533116f225cf0c\ldots}, $4{,}797$ lines, $179$ theorems, pure \texttt{Lean~4.37.0} \texttt{Init}~\cite{moura2021lean4}, commit \texttt{8ace68f13a4e\ldots}) was elaborated independently on two architectures under \texttt{-j 1 -M 2048 -D maxHeartbeats=400000}:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Dual-ISA Kernel Verification:} \texttt{x86\_64-unknown-linux-gnu} ($49.98\,\mathrm{s}$) and \texttt{aarch64-unknown-linux-gnu} ($24.98\,\mathrm{s}$) both exit \texttt{0} with $0$ errors, $0$ warnings, $0$ \texttt{sorry}, $0$ \texttt{native\_decide}, and byte-identical \texttt{\#print axioms} output across all $16$ audited theorems reporting strictly $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.
+  \item \textbf{Specification Anti-Vacuity Audit:} All $9$ exported main theorems, all $8$ dominance theorems, all $3$ polyhedral partitions, and all $6$ core engine theorems ($26$ declarations across $22$ slices; $267$ specification mutants plus $60$ direct vacuity probes) completed with $0$ vacuity triggers, $0$ timeouts, $0$ resource hits, and $0$ specification gaps. Every mutant targeting \texttt{Uniform}, \texttt{PropR}, \texttt{PropRDist}, or the bounds $4k/5 + 2$, $11k/15 + 2$, $17k/25 + 2$ was killed; the sole surviving mutants ($3$ falsifying-alarm and $9$ hypothesis-weakening mutants) modify exclusively the unused underscored API-parity binder \texttt{(\_hk : 0 < k)} on the three \texttt{PropR} theorems, which hold for all $k \ge 0$ (since for $k = 0$, \texttt{PropR H r} forces $\mathcal{H}$ empty and $T = []$).
+  \item \textbf{One-Command Replay:} Running \texttt{python3 -IB repro/verify\_all.py} verifies exact SHA-256 digests, static token hygiene, all $19$ \texttt{TetraCert} records, arithmetic dominance tables, and three mandatory failing negative controls; passing \texttt{-{}-lean} re-elaborates \nolinkurl{Erdos644Restart.lean} live.
+\end{itemize}
+
+\section{Conclusion}
+We have established and kernel-verified in pure \texttt{Lean~4.37.0} (\texttt{Init} only) that every $k$-uniform hypergraph ($k \ge 1$, finite or infinite) with property $(r, 2)$ satisfies $f(k, 8) \le \lfloor 4k/5 \rfloor + 2$, $f(k, 9) \le \lfloor 11k/15 \rfloor + 2$, and $f(k, 10) \le \lfloor 17k/25 \rfloor + 2$ under the at-most-$r$ convention, with exact cutoffs $k \ge 7, 9, 11$ under the $r$-distinct-edges convention. Narrowing the remaining gaps to the complete-hypergraph lower bounds ($5/7$, $2/3$, $3/5$) and resolving the open $r = 7$ conjecture remain directions for future work.
+
+{\footnotesize
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}
