@@ -105,7 +105,7 @@ Under the $r$-distinct-edges convention (\texttt{PropRDist}), the exact correspo
 \section{Introduction and Summary of Bounds}
 \label{sec:intro}
 
-A $k$-uniform hypergraph $\mathcal{H}$ has \emph{property $(r, 2)$} if every subfamily of at most $r$ edges has a transversal of size at most $2$, i.e., two vertices meeting every edge in the subfamily. Erd\H{o}s, Fon-Der-Flaass, Kostochka, and Tuza~\cite{efkt1992} introduced the extremal function $f(k, r) = \max \tau(\mathcal{H})$ over $k$-uniform hypergraphs with property $(r, 2)$ (Erd\H{o}s Problem~\#644~\cite{bloom2026erdos644}), determined $f(k, r)$ exactly for $r \in \{3, 4, 5, 6\}$, and established the general upper bound $f(k, r) \le \lceil 7k/8 \rceil$ for all $r \ge 7$ (see also~\cite{ffkw1999,kostochka2002,hashimoto2026,ibanez2026}). For $r = 8$, Xiang~\cite{xiang2026} recently established the kernel-verified bound $f(k, 8) \le \lfloor 21k/25 \rfloor + 2 = 0.8400k + 2$.
+A $k$-uniform hypergraph $\mathcal{H}$ has \emph{property $(r, 2)$} if every subfamily of at most $r$ edges has a transversal of size at most $2$, i.e., two vertices meeting every edge in the subfamily. Erd\H{o}s, Fon-Der-Flaass, Kostochka, and Tuza~\cite{efkt1992} introduced the extremal function $f(k, r) = \max \tau(\mathcal{H})$ over $k$-uniform hypergraphs with property $(r, 2)$ (Erd\H{o}s Problem~\#644~\cite{bloom2026erdos644}), determined $f(k, r)$ exactly for $r \in \{3, 4, 5, 6\}$. Fon-Der-Flaass, Kostochka, and Woodall~\cite{ffkw1999} proved $f(k, 7) \le \lceil 7k/8 \rceil$, which by monotonicity in $r$ gives $f(k, r) \le \lceil 7k/8 \rceil$ for all $r \ge 7$ (see also~\cite{hashimoto2026,ibanez2026}). For $r = 8$, Xiang~\cite{xiang2026} recently established the kernel-verified bound $f(k, 8) \le \lfloor 21k/25 \rfloor + 2 = 0.8400k + 2$; since property $(r{+}1, 2)$ implies property $(r, 2)$, this also bounds $f(k, 9)$ and $f(k, 10)$, so Xiang's $21/25$ is the prior explicit fixed-$r$ bound for $r \in \{8, 9, 10\}$. Kostochka~\cite{kostochka2002} treats property $(p, 2)$ for general $p$ in an asymptotic regime; we make no claim relative to that large-$p$ asymptotic, which is not comparable to the explicit fixed-$r$ bounds proved here.
 
 This paper establishes explicit, machine-checked upper bounds for $r \in \{8, 9, 10\}$ valid for every integer $k \ge 1$ and arbitrary (finite or infinite) hypergraphs, summarized in Table~\ref{tab:summary} and plotted alongside reconciled complete-hypergraph lower bounds in Figure~\ref{fig:slopes}.
 
@@ -116,7 +116,7 @@ The classical Erd\H{o}s Problem~\#644 conjecture $f(k, 7) \le \frac{3}{4}k + O(1
 
 \begin{table}[htbp]
 \centering
-\caption{Certified upper bounds (\texttt{Erdos644Restart.lean}, pure \texttt{Lean~4.37.0} \texttt{Init}) and reconciled complete-hypergraph lower bounds for $r \in \{8, 9, 10\}$.}
+\caption{Certified upper bounds (\texttt{Erdos644Restart.lean}, pure \texttt{Lean~4.37.0} \texttt{Init}) and reconciled complete-hypergraph lower bounds for $r \in \{8, 9, 10\}$. $^{*}$Xiang's $r{=}8$ bound carried to $r \in \{9,10\}$ by monotonicity in $r$; the earlier general bound is $\lceil 7k/8 \rceil$~\cite{ffkw1999}.}
 \label{tab:summary}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
@@ -127,14 +127,14 @@ $r$ & $B$ & \textbf{Complete-HG LB} ($\forall k\ge 1$) & \textbf{Prior Upper Bou
 \midrule
 \textbf{8} & 5 & $\lceil 5k/7 \rceil \approx 0.7143k$ & $\lfloor 21k/25 \rfloor + 2$~\cite{xiang2026} & $\mathbf{\lfloor 4k/5 \rfloor + 2} = 0.8000k + 2$ & $k \ge 7$ ($\max(7,\cdot)$) & \nolinkurl{erdos644_r8_4_5} \\
 \rowcolor{RowShade}
-\textbf{9} & 6 & $\lceil 2k/3 \rceil \approx 0.6667k$ & $\lceil 7k/8 \rceil = 0.8750k$~\cite{efkt1992} & $\mathbf{\lfloor 11k/15 \rfloor + 2} \approx 0.7333k + 2$ & $k \ge 9$ ($\max(8,\cdot)$) & \nolinkurl{erdos644_r9_11_15} \\
-\textbf{10} & 7 & $\lceil 3k/5 \rceil = 0.6000k$ & $\lceil 7k/8 \rceil = 0.8750k$~\cite{efkt1992} & $\mathbf{\lfloor 17k/25 \rfloor + 2} = 0.6800k + 2$ & $k \ge 11$ ($\max(9,\cdot)$) & \nolinkurl{erdos644_r10_17_25} \\
+\textbf{9} & 6 & $\lceil 2k/3 \rceil \approx 0.6667k$ & $\lfloor 21k/25 \rfloor + 2$~\cite{xiang2026}$^{*}$ & $\mathbf{\lfloor 11k/15 \rfloor + 2} \approx 0.7333k + 2$ & $k \ge 9$ ($\max(8,\cdot)$) & \nolinkurl{erdos644_r9_11_15} \\
+\textbf{10} & 7 & $\lceil 3k/5 \rceil = 0.6000k$ & $\lfloor 21k/25 \rfloor + 2$~\cite{xiang2026}$^{*}$ & $\mathbf{\lfloor 17k/25 \rfloor + 2} = 0.6800k + 2$ & $k \ge 11$ ($\max(9,\cdot)$) & \nolinkurl{erdos644_r10_17_25} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \begin{remark}[Exact Small-$k$ Dominance Over Prior Bounds]
-For $r = 8$, $\lfloor 4k/5 \rfloor + 2 \le \lfloor 21k/25 \rfloor + 2$ for every $k \ge 0$ (\nolinkurl{r8_4_5_neverWorse_vs_xiang}), with last tie at $k = 20$ and strict inequality for every $k \ge 21$ (formalized for all $k \ge 25$ in \nolinkurl{r8_4_5_strictFrom25_vs_xiang}). Against EFKT's $\lceil 7k/8 \rceil$~\cite{efkt1992}, the bounds are strictly tighter for every $k \ge 26$ ($r = 8$), $k \ge 12$ ($r = 9$), and $k \ge 10$ ($r = 10$).
+For $r = 8$, $\lfloor 4k/5 \rfloor + 2 \le \lfloor 21k/25 \rfloor + 2$ for every $k \ge 0$ (\nolinkurl{r8_4_5_neverWorse_vs_xiang}), with last tie at $k = 20$ and strict inequality for every $k \ge 21$ (formalized for all $k \ge 25$ in \nolinkurl{r8_4_5_strictFrom25_vs_xiang}). Against Xiang's $\lfloor 21k/25 \rfloor + 2$~\cite{xiang2026} carried to $r \in \{9, 10\}$ by monotonicity, an elementary arithmetic comparison (not Lean-certified) shows $\lfloor 11k/15 \rfloor + 2 \le \lfloor 21k/25 \rfloor + 2$ for every $k$, strictly for every $k \ge 8$ ($r = 9$), and $\lfloor 17k/25 \rfloor + 2 \le \lfloor 21k/25 \rfloor + 2$ for every $k$, strictly for every $k \ge 4$ ($r = 10$). Against the Fon-Der-Flaass--Kostochka--Woodall bound $\lceil 7k/8 \rceil$~\cite{ffkw1999}, the bounds are strictly tighter for every $k \ge 26$ ($r = 8$), $k \ge 12$ ($r = 9$), and $k \ge 10$ ($r = 10$).
 \end{remark}
 
 \begin{figure}[htbp]
@@ -155,13 +155,13 @@ For $r = 8$, $\lfloor 4k/5 \rfloor + 2 \le \lfloor 21k/25 \rfloor + 2$ for every
   grid style={dashed,gray!25},
   legend style={at={(0.5,1.03)},anchor=south,legend columns=3,font=\scriptsize,draw=none,fill=none},
 ]
-% EFKT 7/8
+% FFKW 7/8
 \addplot[dashed,line width=1.0pt,color=SlateText,mark=o,mark size=2.6pt] coordinates {
   (8,0.875) (9,0.875) (10,0.875)
 };
-% Xiang 21/25 at r=8
+% Xiang 21/25 at r=8 (carried to r=9,10 by monotonicity)
 \addplot[only marks,mark=diamond*,mark size=3.4pt,color=AmberAccent] coordinates {
-  (8,0.84)
+  (8,0.84) (9,0.84) (10,0.84)
 };
 % Certified upper bounds
 \addplot[solid,line width=1.4pt,color=NavyAccent,mark=square*,mark size=3.0pt] coordinates {
@@ -173,7 +173,7 @@ For $r = 8$, $\lfloor 4k/5 \rfloor + 2 \le \lfloor 21k/25 \rfloor + 2$ for every
 };
 
 \node[font=\scriptsize,AmberAccent,anchor=west] at (axis cs:8.08,0.842) {$21/25 = 0.8400$~\cite{xiang2026}};
-\node[font=\scriptsize,SlateText,anchor=south] at (axis cs:9.5,0.882) {$7/8 = 0.8750$~\cite{efkt1992}};
+\node[font=\scriptsize,SlateText,anchor=south] at (axis cs:9.5,0.882) {$7/8 = 0.8750$~\cite{ffkw1999}};
 \node[font=\scriptsize,NavyAccent,anchor=north west] at (axis cs:8.04,0.786) {$4/5 = 0.8000$};
 \node[font=\scriptsize,NavyAccent,anchor=south west] at (axis cs:9.06,0.738) {$11/15 \approx 0.7333$};
 \node[font=\scriptsize,NavyAccent,anchor=south east] at (axis cs:9.95,0.688) {$17/25 = 0.6800$};
@@ -182,14 +182,14 @@ For $r = 8$, $\lfloor 4k/5 \rfloor + 2 \le \lfloor 21k/25 \rfloor + 2$ for every
 \node[font=\scriptsize,TealAccent,anchor=north east] at (axis cs:9.95,0.596) {$3/5 = 0.6000$};
 
 \legend{
-  {Prior EFKT ($7/8$)},
+  {Prior FFKW ($7/8$)},
   {Prior Xiang ($21/25$)},
   {Certified UB (this work)},
   {Complete-HG LB}
 }
 \end{axis}
 \end{tikzpicture}
-\caption{Leading asymptotic slopes for $r \in \{8, 9, 10\}$: prior upper bounds~\cite{efkt1992,xiang2026}, the Lean-certified upper bounds of Theorem~\ref{thm:main}, and the reconciled complete-hypergraph lower bounds of Proposition~\ref{prop:lb}.}
+\caption{Leading asymptotic slopes for $r \in \{8, 9, 10\}$: prior upper bounds~\cite{ffkw1999,xiang2026}, the Lean-certified upper bounds of Theorem~\ref{thm:main}, and the reconciled complete-hypergraph lower bounds of Proposition~\ref{prop:lb}.}
 \label{fig:slopes}
 \end{figure}
 
